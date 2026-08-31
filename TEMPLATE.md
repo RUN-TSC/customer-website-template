@@ -17,11 +17,13 @@ This is a reusable TanStack Start website template for small service businesses 
    node scripts/init-template.js
    ```
 
-   Answer the prompts with the customer's details. The script will replace placeholders in:
+   Answer the prompts with the customer's details. For automation or CI, run `node scripts/init-template.js --defaults` to accept all defaults.
+
+   The script will replace placeholders in:
    - `package.json`
-   - `.env.example`
+   - `.env.example` (and copy to `.env` if one does not exist)
    - `README.md`, `AGENTS.md`, `TEMPLATE.md`
-   - `src/env.ts`
+   - `public/manifest.json`
    - `supabase/migrations/*.sql`
    - `docs/*.md`
    - `scripts/configure-twilio-webhook.ps1`
@@ -72,8 +74,9 @@ This is a reusable TanStack Start website template for small service businesses 
 - **Assets** — logo, hero background, broker photo
 - **Rates** — displayed low-doc, PAYG, and investor rates
 - **AI chatbot** — name and system prompt business facts
-- **Supabase schema** — configurable schema name (default `janai`)
+- **Supabase schema** — configurable schema name (default `customer`)
 - **Storage bucket** — configurable bucket name (default `<schema>-documents`)
+- **Migration file names** are cosmetic and still contain the original `janai` prefix; only the SQL content is updated by the initialiser
 - **Voice/Twilio** — forwarding number, business number, agent IDs
 
 ## What needs manual customisation

@@ -135,6 +135,7 @@ async function main() {
     'README.md',
     'AGENTS.md',
     'TEMPLATE.md',
+    'public/manifest.json',
     'scripts/configure-twilio-webhook.ps1',
   ]
 
