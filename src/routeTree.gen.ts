@@ -9,85 +9,35 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SignupRouteImport } from './routes/signup'
-import { Route as ServicesRouteImport } from './routes/services'
-import { Route as RefinanceRouteImport } from './routes/refinance'
-import { Route as PropertyPurchaseRouteImport } from './routes/property-purchase'
-import { Route as PaygLoansRouteImport } from './routes/payg-loans'
-import { Route as LowDocLoansRouteImport } from './routes/low-doc-loans'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as HowItWorksRouteImport } from './routes/how-it-works'
-import { Route as FaqsRouteImport } from './routes/faqs'
-import { Route as DashboardRouteImport } from './routes/dashboard'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ApiMcpRouteImport } from './routes/api/mcp'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as FaqsRouteImport } from './routes/faqs'
+import { Route as HowItWorksRouteImport } from './routes/how-it-works'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as LowDocLoansRouteImport } from './routes/low-doc-loans'
+import { Route as PaygLoansRouteImport } from './routes/payg-loans'
+import { Route as PropertyPurchaseRouteImport } from './routes/property-purchase'
+import { Route as RefinanceRouteImport } from './routes/refinance'
+import { Route as ServicesRouteImport } from './routes/services'
+import { Route as SignupRouteImport } from './routes/signup'
 import { Route as ApiChatRouteImport } from './routes/api/chat'
-import { Route as ApiTwilioWhisperRouteImport } from './routes/api/twilio/whisper'
-import { Route as ApiTwilioVoiceFallbackRouteImport } from './routes/api/twilio/voice-fallback'
-import { Route as ApiTwilioVoiceRouteImport } from './routes/api/twilio/voice'
-import { Route as ApiTwilioSmsRouteImport } from './routes/api/twilio/sms'
-import { Route as ApiTwilioPostCallRouteImport } from './routes/api/twilio/post-call'
-import { Route as ApiTwilioLookupRouteImport } from './routes/api/twilio/lookup'
-import { Route as ApiTwilioConnectRouteImport } from './routes/api/twilio/connect'
-import { Route as ApiTwilioCaptureRouteImport } from './routes/api/twilio/capture'
-import { Route as ApiTwilioAddNoteRouteImport } from './routes/api/twilio/add-note'
+import { Route as ApiMcpRouteImport } from './routes/api/mcp'
 import { Route as ApiElevenlabsPostCallRouteImport } from './routes/api/elevenlabs/post-call'
+import { Route as ApiTwilioAddNoteRouteImport } from './routes/api/twilio/add-note'
+import { Route as ApiTwilioCaptureRouteImport } from './routes/api/twilio/capture'
+import { Route as ApiTwilioConnectRouteImport } from './routes/api/twilio/connect'
+import { Route as ApiTwilioLookupRouteImport } from './routes/api/twilio/lookup'
+import { Route as ApiTwilioPostCallRouteImport } from './routes/api/twilio/post-call'
+import { Route as ApiTwilioSmsRouteImport } from './routes/api/twilio/sms'
+import { Route as ApiTwilioVoiceRouteImport } from './routes/api/twilio/voice'
+import { Route as ApiTwilioVoiceFallbackRouteImport } from './routes/api/twilio/voice-fallback'
+import { Route as ApiTwilioWhisperRouteImport } from './routes/api/twilio/whisper'
 
-const SignupRoute = SignupRouteImport.update({
-  id: '/signup',
-  path: '/signup',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ServicesRoute = ServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RefinanceRoute = RefinanceRouteImport.update({
-  id: '/refinance',
-  path: '/refinance',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PropertyPurchaseRoute = PropertyPurchaseRouteImport.update({
-  id: '/property-purchase',
-  path: '/property-purchase',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PaygLoansRoute = PaygLoansRouteImport.update({
-  id: '/payg-loans',
-  path: '/payg-loans',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LowDocLoansRoute = LowDocLoansRouteImport.update({
-  id: '/low-doc-loans',
-  path: '/low-doc-loans',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HowItWorksRoute = HowItWorksRouteImport.update({
-  id: '/how-it-works',
-  path: '/how-it-works',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FaqsRoute = FaqsRouteImport.update({
-  id: '/faqs',
-  path: '/faqs',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DashboardRoute = DashboardRouteImport.update({
-  id: '/dashboard',
-  path: '/dashboard',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -95,14 +45,59 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiMcpRoute = ApiMcpRouteImport.update({
-  id: '/api/mcp',
-  path: '/api/mcp',
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqsRoute = FaqsRouteImport.update({
+  id: '/faqs',
+  path: '/faqs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HowItWorksRoute = HowItWorksRouteImport.update({
+  id: '/how-it-works',
+  path: '/how-it-works',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LowDocLoansRoute = LowDocLoansRouteImport.update({
+  id: '/low-doc-loans',
+  path: '/low-doc-loans',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PaygLoansRoute = PaygLoansRouteImport.update({
+  id: '/payg-loans',
+  path: '/payg-loans',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PropertyPurchaseRoute = PropertyPurchaseRouteImport.update({
+  id: '/property-purchase',
+  path: '/property-purchase',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RefinanceRoute = RefinanceRouteImport.update({
+  id: '/refinance',
+  path: '/refinance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignupRoute = SignupRouteImport.update({
+  id: '/signup',
+  path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiChatRoute = ApiChatRouteImport.update({
@@ -110,44 +105,14 @@ const ApiChatRoute = ApiChatRouteImport.update({
   path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiTwilioWhisperRoute = ApiTwilioWhisperRouteImport.update({
-  id: '/api/twilio/whisper',
-  path: '/api/twilio/whisper',
+const ApiMcpRoute = ApiMcpRouteImport.update({
+  id: '/api/mcp',
+  path: '/api/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiTwilioVoiceFallbackRoute = ApiTwilioVoiceFallbackRouteImport.update({
-  id: '/api/twilio/voice-fallback',
-  path: '/api/twilio/voice-fallback',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiTwilioVoiceRoute = ApiTwilioVoiceRouteImport.update({
-  id: '/api/twilio/voice',
-  path: '/api/twilio/voice',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiTwilioSmsRoute = ApiTwilioSmsRouteImport.update({
-  id: '/api/twilio/sms',
-  path: '/api/twilio/sms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiTwilioPostCallRoute = ApiTwilioPostCallRouteImport.update({
-  id: '/api/twilio/post-call',
-  path: '/api/twilio/post-call',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiTwilioLookupRoute = ApiTwilioLookupRouteImport.update({
-  id: '/api/twilio/lookup',
-  path: '/api/twilio/lookup',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiTwilioConnectRoute = ApiTwilioConnectRouteImport.update({
-  id: '/api/twilio/connect',
-  path: '/api/twilio/connect',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiTwilioCaptureRoute = ApiTwilioCaptureRouteImport.update({
-  id: '/api/twilio/capture',
-  path: '/api/twilio/capture',
+const ApiElevenlabsPostCallRoute = ApiElevenlabsPostCallRouteImport.update({
+  id: '/api/elevenlabs/post-call',
+  path: '/api/elevenlabs/post-call',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiTwilioAddNoteRoute = ApiTwilioAddNoteRouteImport.update({
@@ -155,9 +120,44 @@ const ApiTwilioAddNoteRoute = ApiTwilioAddNoteRouteImport.update({
   path: '/api/twilio/add-note',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiElevenlabsPostCallRoute = ApiElevenlabsPostCallRouteImport.update({
-  id: '/api/elevenlabs/post-call',
-  path: '/api/elevenlabs/post-call',
+const ApiTwilioCaptureRoute = ApiTwilioCaptureRouteImport.update({
+  id: '/api/twilio/capture',
+  path: '/api/twilio/capture',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTwilioConnectRoute = ApiTwilioConnectRouteImport.update({
+  id: '/api/twilio/connect',
+  path: '/api/twilio/connect',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTwilioLookupRoute = ApiTwilioLookupRouteImport.update({
+  id: '/api/twilio/lookup',
+  path: '/api/twilio/lookup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTwilioPostCallRoute = ApiTwilioPostCallRouteImport.update({
+  id: '/api/twilio/post-call',
+  path: '/api/twilio/post-call',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTwilioSmsRoute = ApiTwilioSmsRouteImport.update({
+  id: '/api/twilio/sms',
+  path: '/api/twilio/sms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTwilioVoiceRoute = ApiTwilioVoiceRouteImport.update({
+  id: '/api/twilio/voice',
+  path: '/api/twilio/voice',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTwilioVoiceFallbackRoute = ApiTwilioVoiceFallbackRouteImport.update({
+  id: '/api/twilio/voice-fallback',
+  path: '/api/twilio/voice-fallback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTwilioWhisperRoute = ApiTwilioWhisperRouteImport.update({
+  id: '/api/twilio/whisper',
+  path: '/api/twilio/whisper',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -357,81 +357,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/signup': {
-      id: '/signup'
-      path: '/signup'
-      fullPath: '/signup'
-      preLoaderRoute: typeof SignupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/services': {
-      id: '/services'
-      path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof ServicesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/refinance': {
-      id: '/refinance'
-      path: '/refinance'
-      fullPath: '/refinance'
-      preLoaderRoute: typeof RefinanceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/property-purchase': {
-      id: '/property-purchase'
-      path: '/property-purchase'
-      fullPath: '/property-purchase'
-      preLoaderRoute: typeof PropertyPurchaseRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/payg-loans': {
-      id: '/payg-loans'
-      path: '/payg-loans'
-      fullPath: '/payg-loans'
-      preLoaderRoute: typeof PaygLoansRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/low-doc-loans': {
-      id: '/low-doc-loans'
-      path: '/low-doc-loans'
-      fullPath: '/low-doc-loans'
-      preLoaderRoute: typeof LowDocLoansRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/how-it-works': {
-      id: '/how-it-works'
-      path: '/how-it-works'
-      fullPath: '/how-it-works'
-      preLoaderRoute: typeof HowItWorksRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/faqs': {
-      id: '/faqs'
-      path: '/faqs'
-      fullPath: '/faqs'
-      preLoaderRoute: typeof FaqsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/dashboard': {
-      id: '/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof DashboardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -441,18 +371,81 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/mcp': {
-      id: '/api/mcp'
-      path: '/api/mcp'
-      fullPath: '/api/mcp'
-      preLoaderRoute: typeof ApiMcpRouteImport
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faqs': {
+      id: '/faqs'
+      path: '/faqs'
+      fullPath: '/faqs'
+      preLoaderRoute: typeof FaqsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/how-it-works': {
+      id: '/how-it-works'
+      path: '/how-it-works'
+      fullPath: '/how-it-works'
+      preLoaderRoute: typeof HowItWorksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/low-doc-loans': {
+      id: '/low-doc-loans'
+      path: '/low-doc-loans'
+      fullPath: '/low-doc-loans'
+      preLoaderRoute: typeof LowDocLoansRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/payg-loans': {
+      id: '/payg-loans'
+      path: '/payg-loans'
+      fullPath: '/payg-loans'
+      preLoaderRoute: typeof PaygLoansRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/property-purchase': {
+      id: '/property-purchase'
+      path: '/property-purchase'
+      fullPath: '/property-purchase'
+      preLoaderRoute: typeof PropertyPurchaseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/refinance': {
+      id: '/refinance'
+      path: '/refinance'
+      fullPath: '/refinance'
+      preLoaderRoute: typeof RefinanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signup': {
+      id: '/signup'
+      path: '/signup'
+      fullPath: '/signup'
+      preLoaderRoute: typeof SignupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/chat': {
@@ -462,60 +455,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/twilio/whisper': {
-      id: '/api/twilio/whisper'
-      path: '/api/twilio/whisper'
-      fullPath: '/api/twilio/whisper'
-      preLoaderRoute: typeof ApiTwilioWhisperRouteImport
+    '/api/mcp': {
+      id: '/api/mcp'
+      path: '/api/mcp'
+      fullPath: '/api/mcp'
+      preLoaderRoute: typeof ApiMcpRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/twilio/voice-fallback': {
-      id: '/api/twilio/voice-fallback'
-      path: '/api/twilio/voice-fallback'
-      fullPath: '/api/twilio/voice-fallback'
-      preLoaderRoute: typeof ApiTwilioVoiceFallbackRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/twilio/voice': {
-      id: '/api/twilio/voice'
-      path: '/api/twilio/voice'
-      fullPath: '/api/twilio/voice'
-      preLoaderRoute: typeof ApiTwilioVoiceRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/twilio/sms': {
-      id: '/api/twilio/sms'
-      path: '/api/twilio/sms'
-      fullPath: '/api/twilio/sms'
-      preLoaderRoute: typeof ApiTwilioSmsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/twilio/post-call': {
-      id: '/api/twilio/post-call'
-      path: '/api/twilio/post-call'
-      fullPath: '/api/twilio/post-call'
-      preLoaderRoute: typeof ApiTwilioPostCallRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/twilio/lookup': {
-      id: '/api/twilio/lookup'
-      path: '/api/twilio/lookup'
-      fullPath: '/api/twilio/lookup'
-      preLoaderRoute: typeof ApiTwilioLookupRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/twilio/connect': {
-      id: '/api/twilio/connect'
-      path: '/api/twilio/connect'
-      fullPath: '/api/twilio/connect'
-      preLoaderRoute: typeof ApiTwilioConnectRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/twilio/capture': {
-      id: '/api/twilio/capture'
-      path: '/api/twilio/capture'
-      fullPath: '/api/twilio/capture'
-      preLoaderRoute: typeof ApiTwilioCaptureRouteImport
+    '/api/elevenlabs/post-call': {
+      id: '/api/elevenlabs/post-call'
+      path: '/api/elevenlabs/post-call'
+      fullPath: '/api/elevenlabs/post-call'
+      preLoaderRoute: typeof ApiElevenlabsPostCallRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/twilio/add-note': {
@@ -525,11 +476,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiTwilioAddNoteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/elevenlabs/post-call': {
-      id: '/api/elevenlabs/post-call'
-      path: '/api/elevenlabs/post-call'
-      fullPath: '/api/elevenlabs/post-call'
-      preLoaderRoute: typeof ApiElevenlabsPostCallRouteImport
+    '/api/twilio/capture': {
+      id: '/api/twilio/capture'
+      path: '/api/twilio/capture'
+      fullPath: '/api/twilio/capture'
+      preLoaderRoute: typeof ApiTwilioCaptureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/twilio/connect': {
+      id: '/api/twilio/connect'
+      path: '/api/twilio/connect'
+      fullPath: '/api/twilio/connect'
+      preLoaderRoute: typeof ApiTwilioConnectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/twilio/lookup': {
+      id: '/api/twilio/lookup'
+      path: '/api/twilio/lookup'
+      fullPath: '/api/twilio/lookup'
+      preLoaderRoute: typeof ApiTwilioLookupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/twilio/post-call': {
+      id: '/api/twilio/post-call'
+      path: '/api/twilio/post-call'
+      fullPath: '/api/twilio/post-call'
+      preLoaderRoute: typeof ApiTwilioPostCallRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/twilio/sms': {
+      id: '/api/twilio/sms'
+      path: '/api/twilio/sms'
+      fullPath: '/api/twilio/sms'
+      preLoaderRoute: typeof ApiTwilioSmsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/twilio/voice': {
+      id: '/api/twilio/voice'
+      path: '/api/twilio/voice'
+      fullPath: '/api/twilio/voice'
+      preLoaderRoute: typeof ApiTwilioVoiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/twilio/voice-fallback': {
+      id: '/api/twilio/voice-fallback'
+      path: '/api/twilio/voice-fallback'
+      fullPath: '/api/twilio/voice-fallback'
+      preLoaderRoute: typeof ApiTwilioVoiceFallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/twilio/whisper': {
+      id: '/api/twilio/whisper'
+      path: '/api/twilio/whisper'
+      fullPath: '/api/twilio/whisper'
+      preLoaderRoute: typeof ApiTwilioWhisperRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
