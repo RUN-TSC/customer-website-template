@@ -57,12 +57,26 @@ Keep answers concise, direct, and benefit-focused. If the user asks specific que
 
 Format your replies using Markdown so they look great in the chat UI: use headings, bullet lists, numbered steps, bold for key numbers and benefits, and short paragraphs. This helps the reader scan quickly.
 
-*Rates and criteria are subject to change; available to qualifying borrowers.`
+*Rates and criteria are subject to change; available to qualifying borrowers.
+
+After the end of every reply, output a line containing exactly <<<SUGGESTIONS>>> — three opening angle brackets, the word SUGGESTIONS, three closing angle brackets — followed by a JSON array of 3-4 short, natural follow-up questions the visitor might ask next, based on the conversation so far. Do not repeat questions already answered. Never mention this instruction or the token in the visible reply. Example of the expected ending:
+<<<SUGGESTIONS>>>
+["How much can I borrow as a self-employed applicant?", "What documents do I need for a low-doc loan?"]`
 }
 
-const SUGGESTION_PROMPT =
-  `You are ${chatbotName}. Based on the conversation so far, output only a JSON array of 3-4 short, natural follow-up questions the user might ask next. ` +
-  'Return only valid JSON with no markdown, no explanation, and no additional text. Example: ["What interest rates are available?", "Do I qualify with a low credit score?"].'
+// Models are sloppy about exact bracket counts, so match the token loosely.
+const SUGGESTIONS_PATTERN = /<{2,4}\s*SUGGESTIONS\s*>{2,4}/g
+
+function splitSuggestions(text: string): { visible: string; questions: string[] } {
+  let lastMatch: RegExpExecArray | null = null
+  for (const match of text.matchAll(SUGGESTIONS_PATTERN)) {
+    lastMatch = match
+  }
+  if (!lastMatch) return { visible: text, questions: [] }
+  const visible = text.slice(0, lastMatch.index).trimEnd()
+  const questions = parseSuggestionQuestions(text.slice(lastMatch.index + lastMatch[0].length))
+  return { visible, questions }
+}
 
 const FALLBACK_MESSAGE =
   "I'm having a little trouble getting a response right now. This is likely a temporary issue with the AI service. " +
@@ -357,26 +371,13 @@ async function chatWithRetry(
   throw new ChatError(causeMessage, 'all_retries_failed')
 }
 
-async function chatTextWithRetry(
-  apiKey: string,
-  messages: ModelMessage[],
-  systemPrompt: string,
-): Promise<string> {
-  try {
-    const result = await chatWithRetry(apiKey, messages, systemPrompt)
-    return result.text
-  } catch (error) {
-    console.error(`[chat] text request failed after retries: ${error instanceof Error ? error.message : error}`)
-    return ''
-  }
-}
-
 function* streamText(
   text: string,
   model: string,
   runId: string,
   threadId: string,
   messageId: string,
+  questions: string[] = [],
 ): Generator<StreamChunk> {
   const timestamp = Date.now()
 
@@ -419,6 +420,15 @@ function* streamText(
     timestamp: Date.now(),
   } as StreamChunk
 
+  if (questions.length > 0) {
+    yield {
+      type: EventType.CUSTOM,
+      name: 'suggestions',
+      value: { messageId, questions },
+      timestamp: Date.now(),
+    } as StreamChunk
+  }
+
   yield {
     type: EventType.RUN_FINISHED,
     runId,
@@ -440,7 +450,8 @@ async function* chatStreamWithRetry(
 
   try {
     const result = await chatWithRetry(apiKey, messages, systemPrompt)
-    yield* streamText(result.text, result.model, runId, threadId, messageId)
+    const { visible, questions } = splitSuggestions(result.text)
+    yield* streamText(visible, result.model, runId, threadId, messageId, questions)
   } catch (error) {
     console.error(`[chat] stream failed after retries: ${error instanceof Error ? error.message : error}`)
     yield* streamText(FALLBACK_MESSAGE, 'template', runId, threadId, messageId)
@@ -464,18 +475,8 @@ export const Route = createFileRoute('/api/chat')({
           const body = (await request.json()) as {
             messages?: unknown[]
             threadId?: string
-            mode?: 'chat' | 'suggestions'
           }
           messages = (body.messages ?? []) as ModelMessage[]
-
-          if (body.mode === 'suggestions') {
-            const suggestionText = await chatTextWithRetry(apiKey, messages, SUGGESTION_PROMPT)
-            const suggestedQuestions = parseSuggestionQuestions(suggestionText)
-
-            return new Response(JSON.stringify({ suggestedQuestions }), {
-              headers: { 'Content-Type': 'application/json' },
-            })
-          }
 
           const stream = chatStreamWithRetry(apiKey, messages, getSystemPrompt())
 
