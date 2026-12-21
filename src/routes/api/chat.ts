@@ -68,8 +68,11 @@ const FALLBACK_MESSAGE =
   "I'm having a little trouble getting a response right now. This is likely a temporary issue with the AI service. " +
   'Please try again in a moment, or use the contact form and we will get back to you.'
 
-const DEFAULT_PRIMARY_MODEL = 'nvidia/nemotron-3-super-120b-a12b:free'
-const DEFAULT_FALLBACK_MODEL = 'nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free'
+// OpenRouter Free Models Router. https://openrouter.ai/docs/guides/routing/routers/free-models-router
+// Individual free models rotate in and out of OpenRouter's catalogue; the router is resilient to that.
+const DEFAULT_PRIMARY_MODEL = 'openrouter/free'
+// Listed at $0 on the OpenRouter models API (verified 2026-12-21). Used only when the router attempt fails.
+const DEFAULT_FALLBACK_MODEL = 'nvidia/nemotron-3-ultra-550b-a55b:free'
 
 function getPrimaryModel() {
   return process.env.OPENROUTER_PRIMARY_MODEL || DEFAULT_PRIMARY_MODEL
@@ -294,8 +297,6 @@ async function collectChatText(
       const contentChunk = chunk as Extract<StreamChunk, { type: 'TEXT_MESSAGE_CONTENT' }>
       if (typeof contentChunk.delta === 'string' && contentChunk.delta.length > 0) {
         text += contentChunk.delta
-      } else if (typeof contentChunk.content === 'string' && contentChunk.content.length > text.length) {
-        text = contentChunk.content
       }
     }
   }

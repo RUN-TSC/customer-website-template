@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useChat } from '@tanstack/ai-react'
-import { fetchServerSentEvents } from '@tanstack/ai-react'
+import { useChat, fetchServerSentEvents } from '@tanstack/ai-react'
+import type { ChatClientPersistence, ChatPersistedState } from '@tanstack/ai-react'
 import { EventType, type StreamChunk } from '@tanstack/ai/client'
-import type { UIMessage } from '@tanstack/ai/client'
-import type { ChatClientPersistence } from '@tanstack/ai-client'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import remarkBreaks from 'remark-breaks'
@@ -11,6 +9,7 @@ import { MessageSquare, X, Send, Loader2, Pencil, ChevronDown, Copy, Check, Refr
 import { chatbotName, businessName } from '#/config/brand'
 
 const CHAT_STORAGE_KEY = `${businessName.toLowerCase().replace(/\s+/g, '-')}assistant-chat`
+const CHAT_THREAD_ID = `${businessName.toLowerCase().replace(/\s+/g, '-')}-assistant`
 
 const chatPersistence: ChatClientPersistence = {
   getItem: (id: string) => {
@@ -18,20 +17,21 @@ const chatPersistence: ChatClientPersistence = {
     try {
       const raw = window.localStorage.getItem(`${CHAT_STORAGE_KEY}:${id}`)
       if (!raw) return null
+      // Accept legacy UIMessage[] or the current { messages, resume? } record.
       return JSON.parse(raw, (key, value) => {
         if (key === 'createdAt' && typeof value === 'string') {
           return new Date(value)
         }
         return value
-      }) as Array<UIMessage>
+      }) as ChatPersistedState | ChatPersistedState['messages']
     } catch {
       return null
     }
   },
-  setItem: (id: string, messages: Array<UIMessage>) => {
+  setItem: (id: string, state: ChatPersistedState) => {
     if (typeof window === 'undefined') return
     try {
-      window.localStorage.setItem(`${CHAT_STORAGE_KEY}:${id}`, JSON.stringify(messages))
+      window.localStorage.setItem(`${CHAT_STORAGE_KEY}:${id}`, JSON.stringify(state))
     } catch {
       // Ignore storage errors (e.g. quota exceeded)
     }
@@ -72,7 +72,7 @@ export function ChatBot() {
   const [copiedId, setCopiedId] = useState<string | null>(null)
 
   const { messages, sendMessage, reload, isLoading, error, clear } = useChat({
-    id: `${businessName.toLowerCase().replace(/\s+/g, '-')}-assistant`,
+    threadId: CHAT_THREAD_ID,
     persistence: chatPersistence,
     connection: fetchServerSentEvents('/api/chat'),
     onResponse: () => {
