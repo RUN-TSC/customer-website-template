@@ -5,7 +5,7 @@ import { EventType, type StreamChunk } from '@tanstack/ai/client'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import remarkBreaks from 'remark-breaks'
-import { MessageSquare, X, Send, Loader2, Pencil, ChevronDown, Copy, Check, RefreshCw } from 'lucide-react'
+import { MessageSquare, X, Send, Pencil, ChevronDown, Copy, Check, RefreshCw } from 'lucide-react'
 import { chatbotName, businessName } from '#/config/brand'
 
 const CHAT_STORAGE_KEY = `${businessName.toLowerCase().replace(/\s+/g, '-')}assistant-chat`
@@ -57,7 +57,6 @@ export function ChatBot() {
   const [open, setOpen] = useState(false)
   const [input, setInput] = useState('')
   const [suggestions, setSuggestions] = useState<Record<string, string[]>>({})
-  const [suggestionsLoading, setSuggestionsLoading] = useState<Set<string>>(new Set())
 
   const requestStartRef = useRef<number | null>(null)
   const firstTokenLoggedRef = useRef(false)
@@ -90,6 +89,20 @@ export function ChatBot() {
           console.log(`[chat] client first token: ${Date.now() - requestStartRef.current}ms`)
         }
       }
+      if (chunk.type === EventType.CUSTOM && (chunk as { name?: string }).name === 'suggestions') {
+        const value = (chunk as { value?: { messageId?: string; questions?: unknown } }).value
+        if (
+          value &&
+          typeof value.messageId === 'string' &&
+          Array.isArray(value.questions) &&
+          value.questions.every((q) => typeof q === 'string')
+        ) {
+          const questions = value.questions as string[]
+          if (questions.length > 0) {
+            setSuggestions((prev) => ({ ...prev, [value.messageId as string]: questions }))
+          }
+        }
+      }
     },
     onFinish: () => {
       if (requestStartRef.current != null) {
@@ -115,7 +128,6 @@ export function ChatBot() {
   const handleNewChat = () => {
     clear()
     setSuggestions({})
-    setSuggestionsLoading(new Set())
     setInput('')
   }
 
@@ -188,44 +200,6 @@ export function ChatBot() {
       window.removeEventListener('resize', update)
     }
   }, [])
-
-  useEffect(() => {
-    const lastMessage = messages[messages.length - 1]
-    if (!lastMessage || lastMessage.role !== 'assistant' || isLoading) return
-    if (suggestions[lastMessage.id] || suggestionsLoading.has(lastMessage.id)) return
-
-    const messageId = lastMessage.id
-    const controller = new AbortController()
-
-    async function loadSuggestions() {
-      setSuggestionsLoading((prev) => new Set(prev).add(messageId))
-      try {
-        const response = await fetch('/api/chat', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ messages, mode: 'suggestions' }),
-          signal: controller.signal,
-        })
-        const data = (await response.json()) as { suggestedQuestions?: string[] }
-        const questions = data.suggestedQuestions?.length
-          ? data.suggestedQuestions
-          : SUGGESTED_QUESTIONS
-        setSuggestions((prev) => ({ ...prev, [messageId]: questions }))
-      } catch (error) {
-        if (controller.signal.aborted) return
-        setSuggestions((prev) => ({ ...prev, [messageId]: SUGGESTED_QUESTIONS }))
-      } finally {
-        setSuggestionsLoading((prev) => {
-          const next = new Set(prev)
-          next.delete(messageId)
-          return next
-        })
-      }
-    }
-
-    loadSuggestions()
-    return () => controller.abort()
-  }, [messages, isLoading])
 
   return (
     <>
@@ -349,25 +323,18 @@ export function ChatBot() {
 
                   {isLatestAssistant && (
                     <div className="flex flex-wrap gap-2 max-w-[95%]">
-                      {suggestionsLoading.has(message.id) ? (
-                        <div className="flex items-center gap-1.5 rounded-full border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-3 py-1.5 text-xs text-zinc-500 dark:text-zinc-400">
-                          <Loader2 className="h-3 w-3 animate-spin" />
-                          <span>Suggesting...</span>
-                        </div>
-                      ) : (
-                        (suggestions[message.id] ?? SUGGESTED_QUESTIONS).map(
-                          (question) => (
-                            <button
-                              key={question}
-                              type="button"
-                              onClick={() => handleSuggested(question)}
-                              disabled={isLoading}
-                              className="rounded-full border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-3 py-1.5 text-xs text-zinc-700 dark:text-zinc-300 hover:border-emerald-500 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors disabled:opacity-50 text-left"
-                            >
-                              {question}
-                            </button>
-                          ),
-                        )
+                      {(suggestions[message.id] ?? SUGGESTED_QUESTIONS).map(
+                        (question) => (
+                          <button
+                            key={question}
+                            type="button"
+                            onClick={() => handleSuggested(question)}
+                            disabled={isLoading}
+                            className="rounded-full border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 px-3 py-1.5 text-xs text-zinc-700 dark:text-zinc-300 hover:border-emerald-500 hover:bg-emerald-50 dark:hover:bg-emerald-900/20 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors disabled:opacity-50 text-left"
+                          >
+                            {question}
+                          </button>
+                        ),
                       )}
                     </div>
                   )}
